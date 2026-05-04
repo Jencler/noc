@@ -1,0 +1,42 @@
+{
+  "name": "05-noc",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx watch --env-file=.env src/app.ts",
+    "build": "rm -rf dist && tsc",
+    "start": "node dist/app.js",
+    "typecheck": "tsc --noEmit",
+    "docker:test": "docker compose -f docker-compose.test.yml --env-file .env.test up -d",
+    "test": "pnpm docker:test && jest",
+    "test:watch": "pnpm docker:test && jest --watchAll",
+    "test:coverage": "pnpm docker:test && jest --coverage"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.30.3",
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.6.0",
+    "@types/pg": "^8.20.0",
+    "dotenv": "^17.4.2",
+    "jest": "^30.3.0",
+    "prisma": "^7.8.0",
+    "supertest": "^7.2.2",
+    "ts-jest": "^29.4.9",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.8.0",
+    "@prisma/client": "^7.8.0",
+    "@types/nodemailer": "^8.0.0",
+    "cron": "^4.4.0",
+    "env-var": "^7.5.0",
+    "mongoose": "^9.6.0",
+    "nodemailer": "^8.0.7",
+    "pg": "^8.20.0"
+  }
+}
